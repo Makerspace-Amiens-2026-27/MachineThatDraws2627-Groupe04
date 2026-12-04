@@ -1,0 +1,23 @@
+{%- comment -%}
+Frise interactive des séances d'un journal (recherche + filtres par thème).
+Utilisation, dans la page index.md d'un journal : {% include journal-timeline.html %}
+Chaque séance peut avoir dans son en-tête :
+  resume: "Une phrase qui résume la séance"
+  tags: [CAO, Firmware]
+{%- endcomment -%}
+{%- assign parent_titre = include.parent | default: page.title -%}
+{%- assign seances = site.pages | where: "parent", parent_titre | sort: "title" -%}
+<div class="mtd-timeline" data-timeline>
+<div class="mtd-timeline-tools">
+<input type="search" class="mtd-timeline-search" placeholder="Rechercher dans les séances…" aria-label="Rechercher dans les séances">
+<div class="mtd-chips" role="group" aria-label="Filtrer par thème"></div>
+</div>
+<ol class="mtd-timeline-list">
+{%- for s in seances %}
+{%- assign date = s.title | split: " " | first -%}
+{%- assign sujet = s.title | remove_first: date | remove_first: " : " %}
+<li class="mtd-timeline-item" data-tags="{{ s.tags | join: '|' }}"><a class="mtd-timeline-card" href="{{ s.url | relative_url }}"><span class="mtd-timeline-meta"><span class="mtd-timeline-num">Séance {{ forloop.index }}</span><span class="mtd-timeline-date">{{ date }}</span></span><span class="mtd-timeline-title">{{ sujet }}</span>{% if s.resume %}<span class="mtd-timeline-text">{{ s.resume }}</span>{% endif %}{% if s.tags %}<span class="mtd-tags">{% for t in s.tags %}<span class="mtd-tag">{{ t }}</span>{% endfor %}</span>{% endif %}</a></li>
+{%- endfor %}
+</ol>
+<p class="mtd-timeline-empty" hidden>Aucune séance ne correspond à cette recherche.</p>
+</div>

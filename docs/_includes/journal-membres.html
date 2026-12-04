@@ -1,0 +1,14 @@
+{%- comment -%}
+Cartes des journaux de l'équipe (page Journal de bord), lues dans docs/_data/equipe.yml.
+Utilisation : {% include journal-membres.html %}
+{%- endcomment -%}
+<div class="mtd-cards mtd-cards-membres">
+{%- for m in site.data.equipe %}
+{%- assign page_membre = site.pages | where: "title", m.journal | where: "parent", "Journal de bord" | first -%}
+{%- assign seances = site.pages | where: "parent", m.journal | sort: "title" -%}
+{%- assign derniere = seances | last -%}
+{%- if page_membre %}
+<a class="mtd-card" href="{{ page_membre.url | relative_url }}"><span class="mtd-card-title">{{ m.nom }}</span><span class="mtd-card-text">{{ m.role }}</span><span class="mtd-card-meta"><strong>{{ seances | size }}</strong> séances{% if derniere %} · dernière le {{ derniere.title | split: " " | first }}{% endif %}</span></a>
+{%- endif -%}
+{%- endfor %}
+</div>

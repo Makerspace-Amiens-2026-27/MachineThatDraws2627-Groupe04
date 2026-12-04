@@ -1,0 +1,839 @@
+// Styles personnalisés du site Machine That Draws (Groupe 04).
+// Ce fichier est chargé en dernier par Just the Docs : il complète le thème
+// défini dans _sass/color_schemes/mtd.scss (couleurs et polices).
+
+$mtd-heading-font: "Space Grotesk", $body-font-family;
+$mtd-radius: 10px;
+
+// ---------------------------------------------------------------------------
+// Typographie
+// ---------------------------------------------------------------------------
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11", "ss01";
+}
+
+.main-content {
+  h1, h2, h3, h4 {
+    font-family: $mtd-heading-font;
+    color: $body-heading-color;
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    font-weight: 700;
+    line-height: 1.15;
+
+    // Trait de stylo sous le titre de page
+    &::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 4px;
+      margin-top: 0.6rem;
+      border-radius: 2px;
+      background: $mtd-pen;
+    }
+  }
+
+  h2 {
+    font-weight: 600;
+    margin-top: 2.4rem;
+    padding-bottom: 0.4rem;
+    border-bottom: $border;
+  }
+
+  h3 {
+    font-weight: 600;
+  }
+
+  p, li {
+    line-height: 1.7;
+  }
+
+  strong {
+    color: $body-heading-color;
+    font-weight: 600;
+  }
+
+  a:not(.btn) {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  hr {
+    height: 1px;
+    background: $border-color;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Barre latérale et en-tête
+// ---------------------------------------------------------------------------
+
+.side-bar {
+  border-right: $border;
+}
+
+.site-title {
+  font-family: $mtd-heading-font;
+  font-weight: 700;
+  font-size: 1.05rem !important;
+  color: $mtd-ink;
+  letter-spacing: -0.01em;
+  gap: 0.6rem;
+
+  // Logo : un trait de stylo sur fond encre
+  &::before {
+    content: "";
+    flex: none;
+    width: 30px;
+    height: 30px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314213d'/%3E%3Cpath d='M6 21c3-7 6-7 9 0s6 7 10-3' fill='none' stroke='%23e4572e' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='18' r='2.2' fill='%23ffffff'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  &:hover {
+    background: transparent;
+    color: $mtd-accent;
+  }
+}
+
+.site-header {
+  border-bottom: $border;
+}
+
+.nav-list {
+  .nav-list-item {
+    .nav-list-link {
+      border-radius: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+
+      &:hover {
+        background-image: none;
+        background-color: rgba($mtd-ink, 0.05);
+      }
+
+      &.active {
+        background-image: none;
+        background-color: #ffffff;
+        color: $mtd-ink;
+        font-weight: 600;
+        box-shadow: inset 3px 0 0 $mtd-pen, 0 1px 2px rgba($mtd-ink, 0.06);
+      }
+    }
+  }
+}
+
+.main-header {
+  border-bottom: $border;
+}
+
+.search-input {
+  font-family: $body-font-family;
+}
+
+// ---------------------------------------------------------------------------
+// Boutons
+// ---------------------------------------------------------------------------
+
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+  background-image: none;
+  box-shadow: 0 0 0 1px $border-color, 0 1px 2px rgba($mtd-ink, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px darken($border-color, 8%), 0 4px 10px rgba($mtd-ink, 0.08);
+  }
+}
+
+.btn-primary {
+  background-color: $mtd-ink;
+  background-image: none;
+  box-shadow: 0 1px 2px rgba($mtd-ink, 0.2);
+
+  &:hover,
+  &.zeroclipboard-is-hover {
+    background-color: lighten($mtd-ink, 8%);
+    background-image: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Tableaux
+// ---------------------------------------------------------------------------
+
+.table-wrapper {
+  border: $border;
+  border-radius: $mtd-radius;
+  box-shadow: none;
+}
+
+.main-content {
+  th,
+  td {
+    padding: 0.6rem 0.9rem;
+    border-left: 0;
+    line-height: 1.5;
+    vertical-align: top;
+  }
+
+  th {
+    text-align: left;
+    background-color: $mtd-paper;
+    color: $mtd-ink;
+    font-weight: 600;
+  }
+
+  tbody tr:nth-child(even) td {
+    background-color: #fafbfd;
+  }
+
+  tbody tr:last-of-type td {
+    border-bottom: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Code
+// ---------------------------------------------------------------------------
+
+code {
+  border-radius: 5px;
+}
+
+div.highlighter-rouge,
+div.listingblock > div.content,
+figure.highlight {
+  border: $border;
+  border-radius: $mtd-radius;
+}
+
+// ---------------------------------------------------------------------------
+// Encadrés (callouts), citations et images
+// ---------------------------------------------------------------------------
+
+.main-content {
+  blockquote {
+    border-radius: 0 8px 8px 0;
+  }
+
+  .note,
+  .warning,
+  .a_modifier,
+  .a_supprimer {
+    border-radius: 8px;
+    box-shadow: none;
+  }
+
+  p > img,
+  figure > img {
+    border: $border;
+    border-radius: $mtd-radius;
+  }
+}
+
+model-viewer {
+  border: $border;
+  border-radius: $mtd-radius !important;
+}
+
+// ---------------------------------------------------------------------------
+// Journal de bord : bandeau d'informations de séance
+// Utilisation, sous la ligne « **Séance :** … » d'une page de journal :
+//   {: .seance-meta }
+// ---------------------------------------------------------------------------
+
+.main-content p.seance-meta {
+  display: inline-block;
+  margin: 0.2rem 0 1.2rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: $mtd-muted;
+  background: $mtd-paper;
+  border: $border;
+  border-radius: 999px;
+
+  strong {
+    color: $mtd-ink;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Bandeau d'accueil : {% include hero.html %}
+// ---------------------------------------------------------------------------
+
+.mtd-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 2rem;
+  padding: 2.5rem 2rem 2.2rem;
+  border-radius: 14px;
+  color: #ffffff;
+  background-color: $mtd-ink;
+  // Quadrillage de papier technique
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+
+  .mtd-hero-kicker {
+    margin: 0 0 0.6rem;
+    font-family: $mono-font-family;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: lighten($mtd-pen, 12%);
+  }
+
+  .mtd-hero-title {
+    margin: 0;
+    font-family: $mtd-heading-font;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    max-width: 75%;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .mtd-hero-text {
+    max-width: 34rem;
+    margin: 0.9rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .mtd-hero-stroke {
+    position: absolute;
+    right: -10px;
+    bottom: -6px;
+    width: 240px;
+    max-width: 40%;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 50rem) {
+  .mtd-hero {
+    padding: 2rem 1.4rem 1.8rem;
+
+    .mtd-hero-title {
+      max-width: 100%;
+      font-size: 1.9rem;
+    }
+
+    .mtd-hero-stroke {
+      width: 200px;
+      opacity: 0.5;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Pied de page
+// ---------------------------------------------------------------------------
+
+.site-footer {
+  color: $mtd-muted;
+}
+
+.mtd-footer {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: $mtd-muted;
+
+  strong {
+    color: $mtd-ink;
+    font-weight: 600;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Menu latéral : entrées du journal plus compactes
+// ---------------------------------------------------------------------------
+
+.nav-list .nav-list .nav-list .nav-list-item .nav-list-link {
+  font-size: 0.8rem !important;
+  line-height: 1.35;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+
+// ---------------------------------------------------------------------------
+// Barre de progression de lecture (assets/js/mtd.js)
+// ---------------------------------------------------------------------------
+
+.mtd-readbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  height: 3px;
+  background: $mtd-pen;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+// ---------------------------------------------------------------------------
+// Zoom sur les images (assets/js/mtd.js)
+// ---------------------------------------------------------------------------
+
+.main-content img.mtd-zoomable {
+  cursor: zoom-in;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+
+  &:hover,
+  &:focus {
+    outline: none;
+    box-shadow: 0 6px 20px rgba($mtd-ink, 0.14);
+  }
+}
+
+.mtd-noscroll {
+  overflow: hidden;
+}
+
+.mtd-lightbox {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background: rgba(10, 16, 30, 0.88);
+  cursor: zoom-out;
+
+  &.is-open {
+    display: flex;
+  }
+
+  figure {
+    margin: 0;
+    max-width: 100%;
+    max-height: 100%;
+    text-align: center;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 8rem);
+    margin: 0 auto;
+    border-radius: 8px;
+    background: #ffffff;
+    cursor: default;
+  }
+
+  figcaption {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+.mtd-lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.2rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+
+  &:hover,
+  &:focus {
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Cartes (accueil, journal de bord)
+// ---------------------------------------------------------------------------
+
+.mtd-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0 2rem;
+}
+
+.main-content a.mtd-card,
+.mtd-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border: $border;
+  border-radius: $mtd-radius;
+  background: #ffffff;
+  color: $mtd-text;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+
+  &:hover,
+  &:focus {
+    border-color: $mtd-accent;
+    box-shadow: 0 6px 18px rgba($mtd-ink, 0.08);
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+}
+
+.mtd-card-kicker {
+  font-family: $mono-font-family;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: $mtd-pen;
+}
+
+.mtd-card-title {
+  font-family: $mtd-heading-font;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: $mtd-ink;
+}
+
+.mtd-card-text {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: $mtd-muted;
+}
+
+.mtd-card-meta {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-size: 0.8rem;
+  color: $mtd-muted;
+
+  strong {
+    color: $mtd-ink;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Avancement du projet (_includes/avancement.html)
+// ---------------------------------------------------------------------------
+
+.mtd-progress-card {
+  margin: 1rem 0 2rem;
+  padding: 1.1rem 1.2rem;
+  border: $border;
+  border-radius: $mtd-radius;
+  background: $mtd-paper;
+}
+
+.mtd-progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.85rem;
+  color: $mtd-muted;
+}
+
+.mtd-progress-count {
+  font-weight: 600;
+  color: $mtd-ink;
+}
+
+.mtd-dot {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: 0 0.25rem 0 0.6rem;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.mtd-dot-fait { background: #2f9e6b; }
+.mtd-dot-en-cours { background: $mtd-pen; }
+.mtd-dot-a-venir { background: #c3c9d6; }
+
+.main-content ol.mtd-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+
+  > li {
+    margin: 0;
+    padding: 0;
+
+    &::before {
+      content: none;
+    }
+  }
+}
+
+.mtd-step a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 0.55rem 0.7rem;
+  border: $border;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: $mtd-text;
+  text-decoration: none;
+
+  &:hover {
+    border-color: $mtd-accent;
+    text-decoration: none;
+  }
+}
+
+.mtd-step-num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #c3c9d6;
+}
+
+.mtd-step-fait .mtd-step-num { background: #2f9e6b; }
+.mtd-step-en-cours .mtd-step-num { background: $mtd-pen; }
+.mtd-step-en-cours a { border-color: rgba($mtd-pen, 0.5); }
+.mtd-step-a-venir .mtd-step-name { color: $mtd-muted; }
+
+// ---------------------------------------------------------------------------
+// Frise du journal (_includes/journal-timeline.html)
+// ---------------------------------------------------------------------------
+
+.mtd-timeline-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.mtd-timeline-search {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border: $border;
+  border-radius: 8px;
+  font-family: $body-font-family;
+  font-size: 0.95rem;
+  color: $mtd-text;
+  background: #ffffff;
+
+  &:focus {
+    outline: none;
+    border-color: $mtd-accent;
+    box-shadow: 0 0 0 3px rgba($mtd-accent, 0.15);
+  }
+}
+
+.mtd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mtd-chip {
+  padding: 0.3rem 0.75rem;
+  border: $border;
+  border-radius: 999px;
+  font-family: $body-font-family;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: $mtd-text;
+  background: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    border-color: $mtd-ink;
+  }
+
+  &.is-active {
+    color: #ffffff;
+    background: $mtd-ink;
+    border-color: $mtd-ink;
+
+    .mtd-chip-count {
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+}
+
+.mtd-chip-count {
+  font-size: 0.72rem;
+  color: $mtd-muted;
+}
+
+.main-content ol.mtd-timeline-list {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 1.6rem;
+  list-style: none;
+  counter-reset: none;
+
+  // Trait vertical de la frise
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    left: 0.45rem;
+    width: 2px;
+    background: $border-color;
+  }
+
+  > li {
+    position: relative;
+    margin: 0 0 0.8rem;
+    padding: 0;
+
+    // Point de la frise
+    &::before {
+      content: "";
+      position: absolute;
+      top: 1.15rem;
+      left: -1.45rem;
+      width: 0.8rem;
+      height: 0.8rem;
+      border: 2px solid $mtd-pen;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+  }
+
+  > li:last-child::before {
+    background: $mtd-pen;
+  }
+}
+
+.main-content a.mtd-timeline-card {
+  display: block;
+  padding: 0.85rem 1rem;
+  border: $border;
+  border-radius: $mtd-radius;
+  background: #ffffff;
+  color: $mtd-text;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover,
+  &:focus {
+    border-color: $mtd-accent;
+    box-shadow: 0 6px 18px rgba($mtd-ink, 0.08);
+    text-decoration: none;
+  }
+}
+
+.mtd-timeline-meta {
+  display: flex;
+  gap: 0.6rem;
+  font-family: $mono-font-family;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: $mtd-muted;
+}
+
+.mtd-timeline-num {
+  color: $mtd-pen;
+  font-weight: 500;
+}
+
+.mtd-timeline-title {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: $mtd-heading-font;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: $mtd-ink;
+}
+
+.mtd-timeline-text {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: $mtd-muted;
+}
+
+.mtd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+}
+
+.mtd-tag {
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: $mtd-accent;
+  background: rgba($mtd-accent, 0.08);
+}
+
+.mtd-timeline-empty {
+  padding: 1rem;
+  border: 1px dashed $border-color;
+  border-radius: $mtd-radius;
+  text-align: center;
+  color: $mtd-muted;
+}
+
+// ---------------------------------------------------------------------------
+// Légende sous les images : *Légende* juste après l'image, avec {: .legende }
+// ---------------------------------------------------------------------------
+
+.main-content p.legende {
+  margin-top: -0.4rem;
+  font-size: 0.82rem;
+  color: $mtd-muted;
+  text-align: center;
+}
+
+.main-content p.figure {
+  text-align: center;
+}
+
+@media print {
+  .mtd-readbar,
+  .mtd-lightbox,
+  .mtd-timeline-tools {
+    display: none !important;
+  }
+}

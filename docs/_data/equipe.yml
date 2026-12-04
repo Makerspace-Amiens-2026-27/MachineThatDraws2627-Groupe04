@@ -1,0 +1,23 @@
+# Membres de l'équipe, utilisés par les cartes du journal de bord
+# (_includes/journal-membres.html) et par le pied de page.
+# « journal » doit être EXACTEMENT le title: de la page index.md du dossier de journal.
+
+- nom: Amir Azmani
+  journal: Amir-A
+  role: Électronique · Coordination documentation
+
+- nom: Maxime Beaugrand
+  journal: Beaugrand Maxime
+  role: Coordination planning · Logiciel
+
+- nom: Mattheo Gaillard
+  journal: Mattheo Gaillard
+  role: Logiciel / firmware · Électronique
+
+- nom: Ivan Mention
+  journal: MENTION-Ivan
+  role: Mécanique / CAO · Coordination planning
+
+- nom: Victor de Castelnau
+  journal: victordecastelnau
+  role: Coordination documentation · Mécanique / CAO
