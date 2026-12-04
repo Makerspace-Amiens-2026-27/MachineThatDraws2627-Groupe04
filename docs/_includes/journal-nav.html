@@ -1,0 +1,32 @@
+{%- comment -%}
+Navigation entre les séances d'un même journal : précédente / suivante et pastilles.
+Utilisation, en bas d'une page de séance : {% include journal-nav.html %}
+Raccourcis clavier : flèches gauche et droite.
+{%- endcomment -%}
+{%- assign seances = site.pages | where: "parent", page.parent | sort: "title" -%}
+{%- assign total = seances | size -%}
+{%- assign idx = 0 -%}
+{%- for s in seances -%}{%- if s.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign num = idx | plus: 1 -%}
+{%- assign prev_i = idx | minus: 1 -%}
+{%- assign next_i = idx | plus: 1 -%}
+<div class="mtd-journal-nav" role="navigation" aria-label="Navigation entre les séances">
+<ol class="mtd-jn-dots">
+{%- for s in seances %}
+<li><a href="{{ s.url | relative_url }}" title="{{ s.title | escape }}"{% if forloop.index0 == idx %} class="is-current" aria-current="page"{% endif %}><span>{{ forloop.index }}</span></a></li>
+{%- endfor %}
+</ol>
+<div class="mtd-jn-links">
+{%- if idx > 0 -%}{%- assign p = seances[prev_i] %}
+<a class="mtd-jn-link mtd-jn-prev" rel="prev" href="{{ p.url | relative_url }}"><span class="mtd-jn-label">← Séance précédente</span><span class="mtd-jn-title">{{ p.title }}</span></a>
+{%- else %}
+<span class="mtd-jn-link mtd-jn-empty"></span>
+{%- endif -%}
+{%- if next_i < total -%}{%- assign n = seances[next_i] %}
+<a class="mtd-jn-link mtd-jn-next" rel="next" href="{{ n.url | relative_url }}"><span class="mtd-jn-label">Séance suivante →</span><span class="mtd-jn-title">{{ n.title }}</span></a>
+{%- else %}
+<span class="mtd-jn-link mtd-jn-empty"></span>
+{%- endif %}
+</div>
+<p class="mtd-jn-count">Séance {{ num }} sur {{ total }} · astuce : flèches ← → du clavier</p>
+</div>

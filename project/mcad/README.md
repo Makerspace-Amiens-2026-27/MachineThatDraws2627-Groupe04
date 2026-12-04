@@ -1,10 +1,7 @@
 # Conception mécanique
 
-> [!IMPORTANT]
-> **À modifier** : renseignez le lien Onshape et la date du dernier export.
-
-- **Document Onshape :** [lien de partage](https://cad.onshape.com/)
-- **Dernier export :** AAAA-MM-JJ
+- **Document Onshape :** [Machine that draws 2026-2027 - GROUPE 04](https://cad.onshape.com/documents/6fd3f4ae637bb1ff153c05d5/w/0a9df4f99a9ff77a84ce92ff/e/29787623243c0eac65221992)
+- **Dernier export :** aucun pour l'instant (conception en cours)
 
 ## Contenu
 

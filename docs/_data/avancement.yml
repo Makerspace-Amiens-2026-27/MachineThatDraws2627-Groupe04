@@ -1,0 +1,27 @@
+# Avancement du projet, affiché sur la page d'accueil (_includes/avancement.html).
+# statut : fait, en-cours ou a-venir. Mettez à jour cette liste au fil des séances.
+
+- etape: Étude de l'existant
+  statut: fait
+  lien: /etudes.html
+- etape: Cahier des charges
+  statut: fait
+  lien: /objectifs.html
+- etape: Architecture du système
+  statut: fait
+  lien: /conception/
+- etape: Conception CAO sur OnShape
+  statut: en-cours
+  lien: /conception/mecanique/
+- etape: Électronique et câblage
+  statut: a-venir
+  lien: /conception/electronique/
+- etape: Firmware et envoi du G-code
+  statut: a-venir
+  lien: /conception/firmware.html
+- etape: Fabrication et assemblage
+  statut: a-venir
+  lien: /fabrication/
+- etape: Tests et preuve de concept (fin S1)
+  statut: a-venir
+  lien: /tests.html

@@ -1,0 +1,25 @@
+// Thème « Machine That Draws » : encre sur papier technique.
+// Activé dans _config.yml avec `color_scheme: mtd`.
+// Basé sur le thème clair de Just the Docs : seules les valeurs ci-dessous changent.
+// Les couleurs $mtd-* sont définies dans _sass/custom/setup.scss.
+
+// Polices (chargées dans _includes/head_custom.html)
+$body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+$mono-font-family: "JetBrains Mono", "SFMono-Regular", menlo, consolas, monospace;
+
+// Couleurs du thème
+$body-background-color: #ffffff;
+$sidebar-color: $mtd-paper;
+$search-background-color: #ffffff;
+$table-background-color: #ffffff;
+$code-background-color: #f4f6fa;
+$feedback-color: $mtd-paper;
+$body-text-color: $mtd-text;
+$body-heading-color: $mtd-ink;
+$search-result-preview-color: $mtd-muted;
+$nav-child-link-color: $mtd-muted;
+$link-color: $mtd-accent;
+$btn-primary-color: $mtd-ink;
+$base-button-color: #ffffff;
+$border-color: $mtd-line;
+$border: 1px solid $border-color;

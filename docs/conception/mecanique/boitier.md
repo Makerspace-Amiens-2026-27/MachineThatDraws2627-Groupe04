@@ -1,30 +1,33 @@
 ---
 layout: default
-title: Boîtier
+title: Boîtier de la carte
 parent: Mécanique
 grand_parent: Conception
 nav_order: 1
 ---
 
-# Boîtier
-
-{: .a_modifier }
-> Page d'exemple pour **un** sous-ensemble mécanique : dupliquez-la pour chaque
-> sous-ensemble et renommez-la.
+# Boîtier de la carte
 
 ## Rôle
 
-À quoi sert ce sous-ensemble ? Quelles contraintes du cahier des charges concerne-t-il ?
+Le boîtier protège les deux cartes électroniques (ESP32-S3 et carte contrôleur) et les maintient à un endroit fixe de la machine, à l'écart de la zone de dessin. Il répond au critère de sécurité du cahier des charges (« aucun danger pour l'utilisateur ») en gardant l'électronique hors de portée pendant le tracé.
 
 ## Conception
 
-{% include model3d.html src="assets/models/Otto.glb" alt="Modèle 3D du boîtier" %}
+![Première version du boîtier sur OnShape](image-1.png)
 
-Choix de forme, de matériau, d'assemblage (vis, clips, collage…). Montrez les
-itérations : ce qui n'a pas marché sur la version 1 et ce que vous avez changé.
+Première version modélisée sur OnShape à partir de l'assemblage des cartes :
+
+- un bac aux dimensions des cartes empilées ;
+- quatre pattes percées pour visser le boîtier sur le cadre ;
+- une ouverture ronde sur une face et un côté ouvert, pour l'accès aux connecteurs et le passage des câbles.
+
+## Questions ouvertes
+
+- Faut-il un couvercle ? Il protégerait mieux les cartes, mais les drivers A4988 chauffent et doivent rester ventilés.
+- Les ouvertures laissent-elles passer tous les câbles : moteurs X et Y, servomoteur, fins de course, arrêt d'urgence, alimentation et USB ?
 
 ## Fabrication
 
-Procédé, réglages, temps de fabrication. Les fichiers sont dans le repo :
-[impression 3D]({{ site.gh_edit_repository }}/tree/main/project/mcad/3d-print),
-[découpe laser]({{ site.gh_edit_repository }}/tree/main/project/mcad/laser-cutting).
+Impression 3D prévue. Les réglages (matériau, remplissage, temps d'impression) seront notés ici après l'impression. Les fichiers sont dans le dépôt :
+[impression 3D]({{ site.gh_edit_repository }}/tree/main/project/mcad/3d-print).

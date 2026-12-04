@@ -1,0 +1,4 @@
+<p class="mtd-footer">
+  <strong>Machine That Draws · Groupe 04</strong> · MakerSpace Amiens · UniLaSalle Amiens, 2026-2027<br>
+  {% for m in site.data.equipe %}{{ m.nom }}{% unless forloop.last %} · {% endunless %}{% endfor %}
+</p>
