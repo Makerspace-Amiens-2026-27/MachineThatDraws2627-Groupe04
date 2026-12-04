@@ -816,118 +816,6 @@ model-viewer {
 }
 
 // ---------------------------------------------------------------------------
-// Navigation entre séances (_includes/journal-nav.html)
-// ---------------------------------------------------------------------------
-
-.mtd-journal-nav {
-  margin: 3rem 0 1rem;
-  padding-top: 1.5rem;
-  border-top: $border;
-}
-
-.main-content ol.mtd-jn-dots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0 0 1rem;
-  padding: 0;
-  list-style: none;
-  counter-reset: none;
-
-  > li {
-    margin: 0;
-    padding: 0;
-
-    &::before {
-      content: none;
-    }
-  }
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.9rem;
-    height: 1.9rem;
-    border: $border;
-    border-radius: 50%;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: $mtd-muted;
-    background: #ffffff;
-    text-decoration: none;
-
-    &:hover {
-      border-color: $mtd-accent;
-      color: $mtd-accent;
-    }
-
-    &.is-current {
-      color: #ffffff;
-      background: $mtd-pen;
-      border-color: $mtd-pen;
-    }
-  }
-}
-
-.mtd-jn-links {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.8rem;
-}
-
-.main-content a.mtd-jn-link {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.8rem 1rem;
-  border: $border;
-  border-radius: $mtd-radius;
-  color: $mtd-text;
-  text-decoration: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-
-  &:hover,
-  &:focus {
-    border-color: $mtd-accent;
-    box-shadow: 0 6px 18px rgba($mtd-ink, 0.08);
-    text-decoration: none;
-  }
-}
-
-.mtd-jn-next {
-  text-align: right;
-}
-
-.mtd-jn-label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: $mtd-pen;
-}
-
-.mtd-jn-title {
-  font-size: 0.9rem;
-  line-height: 1.4;
-  color: $mtd-ink;
-}
-
-.mtd-jn-count {
-  margin-top: 0.8rem;
-  font-size: 0.78rem;
-  color: $mtd-muted;
-}
-
-@media (max-width: 50rem) {
-  .mtd-jn-links {
-    grid-template-columns: 1fr;
-  }
-
-  .mtd-jn-next {
-    text-align: left;
-  }
-}
-
-// ---------------------------------------------------------------------------
 // Légende sous les images : *Légende* juste après l'image, avec {: .legende }
 // ---------------------------------------------------------------------------
 
@@ -945,7 +833,6 @@ model-viewer {
 @media print {
   .mtd-readbar,
   .mtd-lightbox,
-  .mtd-journal-nav,
   .mtd-timeline-tools {
     display: none !important;
   }

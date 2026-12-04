@@ -27,13 +27,3 @@ Cette section sera un **guide pour refaire la machine** : quelqu'un qui ne nous 
 
 - [Fichiers pour l'impression 3D]({{ site.gh_edit_repository }}/tree/main/project/mcad/3d-print)
 - [Fichiers pour la découpe laser]({{ site.gh_edit_repository }}/tree/main/project/mcad/laser-cutting)
-
-## Fichiers d'exemple du modèle à supprimer du dépôt
-
-Ces fichiers viennent du modèle de documentation et ne concernent pas notre machine. Ils ne sont plus affichés sur le site et peuvent être supprimés :
-
-- `docs/assets/models/Otto.glb`
-- `docs/assets/images/poster.jpg` et `docs/assets/images/intro_amiens.mp4`
-- `docs/assets/kicad/Otto-ESP32-XIAO-REFEREE.kicad_pcb` et `.kicad_sch`
-- `docs/assets/data/decharge-batterie.csv`
-- `docs/fabrication/etape-1.md` et `docs/fabrication/etape-2.md`

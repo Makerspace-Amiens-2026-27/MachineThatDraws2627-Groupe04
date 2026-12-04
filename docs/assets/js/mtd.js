@@ -4,7 +4,6 @@
  * - zoom sur les images (clic ou Entrée, Échap pour fermer)
  * - menu : la page active reste visible dans la barre latérale
  * - frise du journal : recherche et filtres par thème
- * - journal : flèches gauche / droite pour changer de séance
  */
 (function () {
   "use strict";
@@ -12,11 +11,6 @@
   function ready(fn) {
     if (document.readyState !== "loading") fn();
     else document.addEventListener("DOMContentLoaded", fn);
-  }
-
-  function isTyping(e) {
-    var t = e.target;
-    return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
   }
 
   // Barre de progression de lecture
@@ -177,25 +171,10 @@
     });
   }
 
-  // Flèches du clavier pour passer d'une séance à l'autre
-  function keyboardJournal() {
-    var nav = document.querySelector(".mtd-journal-nav");
-    if (!nav) return;
-    document.addEventListener("keydown", function (e) {
-      if (isTyping(e) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      if (document.documentElement.classList.contains("mtd-noscroll")) return;
-      var link = null;
-      if (e.key === "ArrowLeft") link = nav.querySelector("a[rel=prev]");
-      if (e.key === "ArrowRight") link = nav.querySelector("a[rel=next]");
-      if (link) window.location.href = link.href;
-    });
-  }
-
   ready(function () {
     progressBar();
     lightbox();
     keepActiveNavVisible();
     timelines();
-    keyboardJournal();
   });
 })();
