@@ -1,0 +1,15 @@
+{%- comment -%}
+Avancement du projet : frise des étapes, lue dans docs/_data/avancement.yml.
+Utilisation : {% include avancement.html %}
+{%- endcomment -%}
+{%- assign etapes = site.data.avancement -%}
+{%- assign nb_fait = etapes | where: "statut", "fait" | size -%}
+{%- assign nb_total = etapes | size -%}
+<div class="mtd-progress-card">
+<div class="mtd-progress-head"><span class="mtd-progress-count">{{ nb_fait }} / {{ nb_total }} étapes terminées</span><span class="mtd-progress-legend"><span class="mtd-dot mtd-dot-fait"></span>fait <span class="mtd-dot mtd-dot-en-cours"></span>en cours <span class="mtd-dot mtd-dot-a-venir"></span>à venir</span></div>
+<ol class="mtd-steps">
+{%- for e in etapes %}
+<li class="mtd-step mtd-step-{{ e.statut }}"><a href="{{ e.lien | relative_url }}"><span class="mtd-step-num">{{ forloop.index }}</span><span class="mtd-step-name">{{ e.etape }}</span></a></li>
+{%- endfor %}
+</ol>
+</div>

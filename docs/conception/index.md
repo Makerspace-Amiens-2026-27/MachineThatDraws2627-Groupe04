@@ -7,17 +7,7 @@ has_children: true
 
 # Conception
 
-{: .a_supprimer }
-> **Une page par sous-système, pas une seule page pour toute la conception.**
-> Ce template propose un découpage par domaine (mécanique, électronique,
-> firmware, software) avec un exemple de sous-système dans les deux premiers. Adaptez-le à votre projet :
-> - dupliquez une page d'exemple pour chaque sous-système (pince, châssis, carte capteurs…) ;
-> - renommez ou supprimez les domaines qui ne vous concernent pas ;
-> - si votre projet s'y prête mieux, découpez d'abord par sous-système, puis par domaine.
->
-> Une sous-page se déclare avec `parent:` (et `grand_parent:` au niveau en dessous)
-> dans son en-tête : inspirez-vous des pages d'exemple.
-
+Cette section décrit comment la machine est construite, sous-système par sous-système : [mécanique](mecanique/index.md), [électronique](electronique/index.md), [firmware](firmware.md) et [logiciel](software.md).
 
 ## Architecture du système
 
@@ -31,6 +21,7 @@ graph LR
     Carte -->|commande| MX["Moteur X<br/>déplacement axe X"]
     Carte -->|commande| MY["Moteur Y<br/>déplacement axe Y"]
     Carte -->|commande| Servo["Servomoteur<br/>hauteur du stylo"]
+    Carte -->|affichage| OLED["Écran OLED<br/>état de la machine"]
 ```
 
 ### Fonctionnement général

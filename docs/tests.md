@@ -6,69 +6,70 @@ title: Tests et résultats
 
 # Tests et résultats
 
-{: .a_supprimer }
-> Cette page apporte la **preuve** que votre projet répond au cahier des charges.
-> Reprenez les critères de la page **Objectifs du projet** et écrivez un protocole
-> de test pour chacun, puis notez les résultats, **y compris les échecs**.
-> Voir [Documenter les tests et résultats](https://doc.makerspace-amiens.fr/workshops/methodologie-de-projet/tutorials/documenter-tests-resultats/).
+Cette page apporte la preuve que la machine répond au [cahier des charges](objectifs.md). Chaque critère a son protocole de test. Les résultats seront notés ici au fur et à mesure, **y compris les échecs**.
+
+**État :** protocoles prêts, tests à réaliser sur le prototype (POC de fin de S1)
+{: .seance-meta }
 
 ## Synthèse
 
-{: .a_modifier }
-> Un tableau récapitulatif des critères testés. Exemple :
+| Critère du cahier des charges | Test | Attendu | Mesuré | Validé |
+|---|---|---|---|---|
+| Elle dessine automatiquement | [Tracé d'un fichier complet](#test-1) | Dessin terminé sans intervention | À mesurer | ⏳ |
+| Elle suit un trajet programmé (précision) | [Carré de 100 mm](#test-2) | Écart à valider par l'équipe (proposition : ≤ 1 mm) | À mesurer | ⏳ |
+| Le stylo se lève et s'abaisse correctement | [Pointillés](#test-3) | Aucune trace parasite entre les traits | À mesurer | ⏳ |
+| Les dessins sont reproductibles | [Superposition](#test-4) | Les tracés se superposent | À mesurer | ⏳ |
+| Fonctionnement fiable et sûr | [Arrêt d'urgence et fins de course](#test-5) | Arrêt immédiat, mise à zéro correcte | À mesurer | ⏳ |
 
-| Critère | Attendu | Mesuré | Validé |
+✅ validé · ❌ non validé · ⏳ à réaliser
+
+## Test 1 : tracé automatique
+{: #test-1 }
+
+**Méthode :** envoyer un dessin simple (texte et formes) avec Universal G-Code Sender, sans toucher à la machine pendant le tracé.
+
+**Résultat :** à réaliser.
+
+## Test 2 : précision
+{: #test-2 }
+
+**Méthode :** tracer un carré de 100 × 100 mm, puis mesurer les quatre côtés et les deux diagonales au réglet ou au pied à coulisse. La diagonale théorique vaut :
+
+$$
+d = 100\sqrt{2} \approx 141{,}4\ \text{mm}
+$$
+
+| Mesure | Théorique (mm) | Mesuré (mm) | Écart (mm) |
 |---|---|---|---|
-| Taux de tri correct | ≥ 80 % sur 20 essais | 85 % | ✅ |
-| Autonomie sur batterie | ≥ 4 h | 3 h 30 | ❌ |
+| Côté haut | 100 | | |
+| Côté bas | 100 | | |
+| Côté gauche | 100 | | |
+| Côté droit | 100 | | |
+| Diagonale 1 | 141,4 | | |
+| Diagonale 2 | 141,4 | | |
 
-## Test : taux de tri correct
+Des côtés trop courts ou trop longs indiquent un mauvais réglage des pas par millimètre. Des diagonales différentes indiquent que les axes X et Y ne sont pas perpendiculaires.
 
-{: .a_modifier }
-> Exemple de protocole : dupliquez cette section pour chaque critère testé.
+## Test 3 : levée du stylo
+{: #test-3 }
 
-**Critère visé :** ≥ 80 % sur 20 essais (voir le cahier des charges).
+**Méthode :** tracer une ligne de 20 traits de 5 mm séparés par des espaces de 5 mm (stylo levé entre deux traits), puis vérifier à l'œil qu'aucune trace ne relie les traits.
 
-**Méthode :** déposer 20 déchets connus un par un, noter la catégorie détectée.
+**Résultat :** à réaliser.
 
-**Conditions :** éclairage de la salle d'exposition, température ambiante.
+## Test 4 : répétabilité
+{: #test-4 }
 
-| Essai | Déchet réel | Détection | Correct ? |
-|---|---|---|---|
-| 1 | Plastique | Plastique | ✅ |
-| 2 | Verre | Métal | ❌ |
-| … | … | … | … |
+**Méthode :** tracer 5 fois le même dessin sur la même feuille, sans la bouger et avec une mise à zéro avant chaque tracé. Mesurer le plus grand décalage entre les traits.
 
-**Résultat :**
+**Résultat :** à réaliser.
 
-$$
-\tau = \frac{n_{\text{corrects}}}{n_{\text{essais}}} = \frac{17}{20} = 85\,\%
-$$
+## Test 5 : sécurité
+{: #test-5 }
 
-Critère atteint. Les 3 erreurs concernent des bouteilles en verre teinté.
+**Méthode :**
 
-## Test : autonomie sur batterie
+1. Pendant un tracé, appuyer sur l'arrêt d'urgence : les moteurs doivent s'arrêter immédiatement.
+2. Lancer la mise à zéro des axes : chaque axe doit s'arrêter sur sa fin de course, sans forcer.
 
-{: .a_modifier }
-> Les formules s'écrivent en LaTeX entre `$$` : seules sur leur ligne (avec une
-> ligne vide avant et après) elles sont centrées, dans une phrase elles restent
-> dans le texte. Le `$` simple ne fonctionne **pas** sur le site.
-
-Avec une batterie de capacité $$C = 2000\ \text{mAh}$$ et un courant moyen
-mesuré de $$I_{\text{moy}} = 570\ \text{mA}$$, l'autonomie théorique vaut :
-
-$$
-t = \frac{C}{I_{\text{moy}}} = \frac{2000}{570} \approx 3{,}5\ \text{h}
-$$
-
-Mesurée : 3 h 30, critère non atteint (≥ 4 h). Piste : mise en veille du capteur
-entre deux déchets.
-
-{% include graphique.html csv="assets/data/decharge-batterie.csv" titre="Décharge de la batterie" y="Tension (V)" %}
-
-{: .a_modifier }
-> Le graphique est tracé à partir du fichier `docs/assets/data/decharge-batterie.csv` :
-> première colonne pour l'axe X, une colonne par courbe, les noms des colonnes
-> servent de légende. Exportez vos mesures en CSV (tableur, moniteur série…),
-> placez le fichier dans `docs/assets/data/` et changez le nom dans l'include.
-> Options : `type="bar"` pour un histogramme, `type="scatter"` pour des points seuls.
+**Résultat :** à réaliser.

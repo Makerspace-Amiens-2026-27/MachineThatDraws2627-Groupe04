@@ -3,11 +3,14 @@ layout: default
 title: Mattheo Gaillard
 parent: Journal de bord
 has_children: true
+has_toc: false
 ---
 
 # Mattheo Gaillard
 
-**Rôle dans l'équipe :** responsable logiciel / firmware, backup électronique (voir [Équipe et rôles](../../equipe.md)).
+**Rôle :** responsable logiciel / firmware · backup électronique ([Équipe et rôles](../../equipe.md))
 {: .seance-meta }
 
-Une page par séance de travail, dans l'ordre chronologique. Chaque page suit la même structure : ce que j'ai fait, pourquoi, et ce qu'il reste à faire.
+Mon journal de bord du projet Machine That Draws : une page par séance, avec ce que j'ai fait, pourquoi, et ce qu'il reste à faire. Utilisez la recherche ou les thèmes pour retrouver une séance, puis les flèches ← → du clavier pour passer d'une séance à l'autre.
+
+{% include journal-timeline.html %}
