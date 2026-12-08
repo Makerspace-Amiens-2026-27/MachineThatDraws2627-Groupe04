@@ -9,7 +9,7 @@ title: Objectifs du projet
 
 ## Contexte
 
-Ce projet est réalisé dans le cadre du module « Machine That Draws » proposé par le MakerSpace d'Amiens. L'objectif est d'appliquer les connaissances acquises en conception mécanique, électronique, programmation et fabrication numérique à travers la réalisation d'une machine capable de dessiner automatiquement. Le projet est évalué à travers plusieurs livrables ainsi qu'une présentation lors de la Journée des Projets
+Ce projet est réalisé dans le cadre du module « Machine That Draws » proposé par le MakerSpace d'Amiens. L'objectif est d'appliquer les connaissances acquises en conception mécanique, électronique, programmation et fabrication numérique à travers la réalisation d'une machine capable de dessiner automatiquement. Le projet est évalué à travers plusieurs livrables ainsi qu'une présentation lors de la Journée des Projets.
 
 
 ## Problème et public cible
@@ -41,69 +41,73 @@ Nous voulons une **machine à dessiner automatique, abordable et modifiable**, q
 
 ## Cahier des charges
 
-Projet : Machine That Draws
+### 1. Présentation
 
-1. Présentation
 La Machine That Draws est une machine automatisée capable de réaliser des dessins sur une feuille de papier à l'aide d'un stylo commandé par ordinateur. Son objectif est de reproduire des tracés de manière automatique et précise.
 
+### 2. Besoin
 
-2. Besoin
 Permettre à un utilisateur de réaliser automatiquement un dessin à partir d'instructions numériques.
 
+### 3. Fonctions principales
 
-3. Fonctions principales
--Dessiner
-Réaliser des tracés sur une feuille.
-Reproduire un dessin de manière fidèle.
+| Fonction | Exigences |
+|---|---|
+| FP1 : dessiner | Réaliser des tracés sur une feuille. Reproduire un dessin de manière fidèle. |
+| FP2 : déplacer le stylo | Déplacement sur les axes X et Y. Respect des coordonnées du dessin. |
+| FP3 : lever et abaisser le stylo | Commencer ou arrêter le tracé. Éviter les marques parasites. |
+| FP4 : exécuter un programme | Recevoir des commandes depuis un ordinateur. Réaliser automatiquement les mouvements demandés. |
 
--Déplacer le stylo
-Déplacement sur les axes X et Y.
-Respect des coordonnées du dessin.
+### 4. Contraintes techniques
 
--Lever et abaisser le stylo
-Commencer ou arrêter le tracé.
-Éviter les marques parasites.
+- Carte de type Arduino (ESP32 au format Arduino UNO, voir [Études et choix techniques](etudes.md)).
+- Moteurs pas à pas.
+- Servomoteur pour le porte-stylo.
+- Structure mécanique conçue par l'équipe.
+- Modélisation réalisée sous OnShape.
 
--Exécuter un programme
-Recevoir des commandes depuis un ordinateur.
-Réaliser automatiquement les mouvements demandés.
+### 5. Critères de performance
 
+| Critère | Exigence |
+|---|---|
+| Précision | Dessin fidèle au modèle |
+| Répétabilité | Même résultat à chaque exécution |
+| Fiabilité | Fonctionnement stable |
+| Sécurité | Aucun danger pour l'utilisateur |
+| Qualité du tracé | Traits propres et lisibles |
 
-4. Contraintes techniques
-Carte Arduino.
-Moteurs pas à pas.
-Servomoteur pour le porte-stylo.
-Structure mécanique conçue par l'équipe.
-Modélisation réalisée sous OnShape.
+Les protocoles de mesure de ces critères sont sur la page [Tests et résultats](tests.md).
 
+### 6. Livrables
 
-5. Critères de performance
-Critère	Exigence
-Précision	Dessin fidèle au modèle
-Répétabilité	Même résultat à chaque exécution
-Fiabilité	Fonctionnement stable
-Sécurité	Aucun danger pour l'utilisateur
-Qualité du tracé	Traits propres et lisibles
+| Échéance | Livrables |
+|---|---|
+| Fin du semestre 1 | Prototype fonctionnel (POC), présentation technique, modèle CAO OnShape, vidéo de démonstration |
+| Fin du semestre 2 | Machine finale opérationnelle, rapport technique, CAO complète, soutenance, présentation publique de la machine |
 
+### 7. Validation
 
-6. Livrables
-Fin du Semestre 1
-Prototype fonctionnel (POC)
-Présentation technique
-Modèle CAO OnShape
-Vidéo de démonstration
-Fin du Semestre 2
-Machine finale opérationnelle
-Rapport technique
-CAO complète
-Soutenance du projet
-Présentation publique de la machine
-
-
-7. Validation
 La machine sera considérée comme valide si :
-Elle dessine automatiquement.
-Elle suit correctement un trajet programmé.
-Le stylo se lève et s'abaisse correctement.
-Les dessins sont reproductibles.
-Le système fonctionne de façon fiable. 
+
+- elle dessine automatiquement ;
+- elle suit correctement un trajet programmé ;
+- le stylo se lève et s'abaisse correctement ;
+- les dessins sont reproductibles ;
+- le système fonctionne de façon fiable.
+
+## Scénario d'utilisation
+
+```mermaid
+graph TD
+    A["Allumer la machine"] --> B["Initialisation et retour<br/>en position de départ"]
+    B --> C["Fixer une feuille<br/>sur le support"]
+    C --> D["Choisir ou importer<br/>un dessin"]
+    D --> E["Conversion du dessin<br/>en trajectoires (G-code)"]
+    E --> F["Lancer le tracé"]
+    F --> G["Moteurs X et Y + servomoteur<br/>jusqu'à la fin du dessin"]
+    G --> H["Stylo relevé, retour<br/>en position d'attente"]
+    H --> I["Récupérer la feuille"]
+    I -->|nouveau dessin| C
+```
+
+Ce scénario reprend celui rédigé par Maxime dans son journal du 24/11.

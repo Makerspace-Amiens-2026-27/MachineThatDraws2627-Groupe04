@@ -20,6 +20,9 @@ aux_links_new_tab: true
 back_to_top: true
 back_to_top_text: "Retour en haut"
 
+# Bouton « copier » sur les blocs de code
+enable_copy_code_button: true
+
 # Paramètres optionnels de "Just the Docs"
 just_the_docs:
   navigation_depth: 5

@@ -7,8 +7,6 @@ title: Études et choix techniques
 # Études et choix techniques
 
 
-## Recherche de l'existant
-
 ## Recherche de l'existant et faisabilité
 
 Avant de concevoir notre machine, nous avons étudié un produit du commerce de référence et plusieurs projets DIY (Instructables, Hackaday, Fab Academy) pour comprendre les choix techniques courants et vérifier que notre projet est réalisable dans le délai.
@@ -23,7 +21,7 @@ Avant de concevoir notre machine, nous avons étudié un produit du commerce de 
 | Pen plotter CoreXY (Pilvi), Fab Academy Aalto | [Fab Academy 2022](https://fabacademy.org/2022/labs/aalto/students/matti-niinimaki/weekly-assignments/week11) | Montage et configuration bien détaillés | Réglages de firmware spécifiques au CoreXY | On retient la méthode de configuration de GRBL. |
 | The $50 pen plotter (moteurs 28BYJ-48) | [Hackaday, mars 2023](https://hackaday.com/2023/03/19/the-50-pen-plotter) | Très peu coûteux | Moteurs peu puissants, précision limitée | Écarté : nos moteurs pas à pas sont plus puissants. |
 | Pen plotter CoreXY avec firmware Zephyr | [Hackaday.io](https://hackaday.io/project/177237/log/198574) | Conception complète, firmware sur mesure | Développer un firmware prend trop de temps | Écarté. Idée d'évolution seulement. |
-| *Projets du MakerSpace des années précédentes* | *À compléter* | | | |
+| Projets d'anciens étudiants du MakerSpace (cartésiens et CoreXY) | Documentation et pièces OnShape des groupes précédents | Pièces déjà testées, choix de composants éprouvés (NEMA 17, GT2, servomoteur) | Cartes Arduino Nano + CNC Shield limitées en mémoire, liaison USB permanente | On reprend les composants et la logique d'assemblage, avec une carte ESP32 |
 
 ### Notre choix : une machine cartésienne
 
@@ -51,6 +49,37 @@ Ce choix réduit le risque de réglage et facilite le dépannage, ce qui compte 
 
 Nous reprenons les briques éprouvées (GRBL, levée du stylo par servo, pilotage par G-code) avec une mécanique cartésienne plus simple à régler. Nous ajoutons la sécurité et l'autonomie (arrêt d'urgence, fins de course, écran). Le changement automatique de couleur de stylo reste une piste pour une version 2.
 
+## Pré-étude de faisabilité
+
+Deux points techniques présentent le plus de risques. Ils seront vérifiés en priorité sur le prototype, avec les protocoles de la page [Tests et résultats](tests.md) :
+
+| Point à risque | Pourquoi | Comment le vérifier |
+|---|---|---|
+| Calibrage des axes | Un mauvais réglage des pas par millimètre ou des axes non perpendiculaires déforment tout le dessin | Tracé d'un carré de 100 mm et mesure des côtés et des diagonales |
+| Levée du stylo | Un stylo qui frotte laisse des traces parasites, un stylo trop appuyé abîme la pointe | Tracé de pointillés et réglage des angles du servomoteur |
+| Firmware sur ESP32-S3 | GRBL classique ne tourne que sur les cartes Arduino à ATmega328P | Test d'un firmware compatible GRBL sur la carte avant le montage complet |
+
+## Choix techniques retenus
+
+| Choix | Raisons |
+|---|---|
+| Architecture cartésienne | Axes X et Y indépendants, conception simple, bonne précision, maintenance facilitée |
+| Moteurs pas à pas NEMA 17 | Déplacement précis, fiabilité élevée, faciles à piloter, très utilisés sur les CNC et imprimantes 3D |
+| Courroies GT2 et poulies dentées | Déplacements fluides, bonne précision, mise en œuvre simple, technologie éprouvée |
+| ESP32 | Puissance de calcul élevée, Wi-Fi intégré, mémoire importante, possibilités d'évolution |
+| Support de maintien de la feuille | Feuille maintenue à plat, pas de glissement du papier, meilleure qualité de tracé |
+| Levée du stylo par servomoteur | Faible encombrement, commande simple, mouvement précis, adapté à la levée du stylo |
+
+### Choix : machine cartésienne
+
+**Contexte :** la machine doit tracer avec précision sur une feuille A4, être réalisée en deux semestres et rester simple à régler et à dépanner.
+
+**Options envisagées :** cartésienne, CoreXY, polaire et bras SCARA. La plupart des traceurs étudiés utilisent le CoreXY.
+
+**Choix retenu et pourquoi :** la machine cartésienne. Chaque axe a son propre moteur et se teste séparément, le réglage du firmware est standard, et une erreur de courroie ne touche qu'un axe au lieu de décaler tout le tracé.
+
+**Compromis acceptés :** des déplacements un peu moins rapides qu'en CoreXY. Pour une machine à dessiner, la vitesse compte moins que la précision.
+
 ### Sources
 
 - Evil Mad Scientist, [AxiDraw V3](https://shop.evilmadscientist.com/846)
@@ -60,60 +89,4 @@ Nous reprenons les briques éprouvées (GRBL, levée du stylo par servo, pilotag
 - Fab Academy Aalto 2022, [Pen Plotter Using CoreXY](https://fabacademy.org/2022/labs/aalto/students/matti-niinimaki/weekly-assignments/week11)
 - Hackaday, [The $50 pen plotter](https://hackaday.com/2023/03/19/the-50-pen-plotter)
 - Hackaday.io, [CoreXY pen plotter](https://hackaday.io/project/177237/log/198574)
-## Pré-étude de faisabilité
-
-{: .a_modifier }
-> Quels points techniques vous inquiétaient, et comment les avez-vous testés
-> rapidement (montage sur platine d'essai, pièce imprimée de test…) ? Résultats ?
-> Vous pouvez résumer ici et détailler les protocoles et mesures dans la page
-> [Tests et résultats](tests.md), avec un lien vers la section concernée.
-
-Exemple : test du capteur de couleur sous l'éclairage réel sur 30 déchets :
-27 correctement identifiés.
-
-## Choix techniques retenus
-
-Architecture cartésienne
--Axes X et Y indépendants.
--Conception simple.
--Bonne précision.
--Maintenance facilitée.
-
-Moteurs pas à pas NEMA 17
--Déplacement précis.
--Fiabilité élevée.
--Faciles à piloter.
--Largement utilisés dans les CNC et imprimantes 3D.
-
-Courroies GT2 et poulies dentées
--Déplacements fluides.
--Bonne précision.
--Mise en œuvre simple.
--Technologie éprouvée.
-
-ESP32
--Puissance de calcul élevée.
--Wi‑Fi intégré.
--Mémoire importante.
--Possibilités d'évolution futures.
-
-Support de maintien de la feuille
--Maintien efficace de la feuille.
--Réduction des déplacements du papier.
--Amélioration de la qualité du tracé.
-
-Levage du stylo par servomoteur
--Faible encombrement.
--Commande simple.
--Mouvement précis.
--Adapté au levage du stylo
-
-### Choix : Machine cartésienne
-
-**Contexte :** …
-
-**Options envisagées :** …
-
-**Choix retenu et pourquoi :** …
-
-**Compromis acceptés :** …
+- MakerSpace Amiens, [Carte contrôleur Machine That Draws](https://doc.makerspace-amiens.fr/workshops/stepper-controller-board/)
